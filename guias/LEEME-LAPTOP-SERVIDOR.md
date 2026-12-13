@@ -14,7 +14,7 @@ Inicio de Windows):
 | Programa | Qué hace | Dónde |
 |---|---|---|
 | **Piloto** `sincronizador/piloto.py --publicar` | **Desde el 19/11/2026:** vuelta cada 4-6 min de día y 1 por hora de noche (00:00-05:15); corre `sync_catalog.py` y sube **solo a Cloudflare** (ya no usa git ni GitHub). Ver "Cambio del 19/11/2026". | `Desktop/mitiendazapas.github.io` |
-| **Bot de WhatsApp** `automatizacion/bot_whatsapp.py` | Todos los días, domingos incluidos (desde el 29/11/2026; `DIAS_SIN_ENVIO = ()` en el bot), a una hora al azar entre 05:45 y 06:10, manda el stock al grupo real. | `Desktop/tienda-zapatillas/automatizacion` |
+| **Bot de WhatsApp** `automatizacion/bot_whatsapp.py` | Todos los días menos domingos (desde el 13/12/2026; `DIAS_SIN_ENVIO = (6,)` en el bot), a una hora al azar entre 05:45 y 06:10, manda el stock al grupo real. Para usar ese WhatsApp a mano: acceso directo «WhatsApp del bot» del escritorio (`automatizacion/abrir_whatsapp_manual.py`, no envía nada); cerrarlo antes de las 05:50 porque comparte el perfil del bot. | `Desktop/tienda-zapatillas/automatizacion` |
 
 Carpetas en el Escritorio de la laptop:
 - `mitiendazapas.github.io` — este repo. **No renombrar**: el bot lee de ahí las fotos (`catalogo/fotos/...`).
@@ -43,7 +43,7 @@ El canal con la PC principal es el repo privado `MiTiendaZapas/sesiones-claude` 
 ## Programa "buenos días" (25/11/2026): un tercer programa en la laptop
 
 Lo pidió el usuario y lo armó otra sesión de Claude; **esta sesión lo revisó y no interfiere**. Carpeta aparte: `C:\Users\Admin\Desktop\buenos-dias` (sin git; tiene su `LEEME.md`). Arranca solo desde la carpeta Inicio (`Buenos dias WhatsApp.lnk`).
-- Manda un saludo fijo a un grupo una vez por día, a una hora sorteada entre **05:20 y 05:30**, y termina antes de las 05:40 (si no pudo empezar antes de las 05:37, no manda tarde). Todos los días, incluso domingos (el bot de stock también manda domingos desde el 29/11/2026).
+- Manda un saludo fijo a un grupo una vez por día, a una hora sorteada entre **05:20 y 05:30**, y termina antes de las 05:40 (si no pudo empezar antes de las 05:37, no manda tarde). Todos los días, incluso domingos (el bot de stock no manda domingos).
 - Usa **otro número de WhatsApp**, perfil propio `buenos-dias\buenosdias_sesion`, candado propio `Global\BuenosDiasWhatsApp`, y no usa el portapapeles. Si pide el QR: `vincular.bat` y mirar `ATENCION_buenosdias.txt`.
 - **Reglas para no pisar al bot y al piloto:** la ventana 05:20-05:40 queda reservada (el bot arranca desde las 05:45; si se cambia su horario, mantener ≥ 05:45). Nunca cerrar `python.exe` por nombre (hay 3 procesos python: piloto, bot y este).
   Antes de abrir su navegador revisa que el del bot (`automatizacion\sesion_wsp`) no esté en uso.
@@ -106,7 +106,7 @@ No es problema porque también viene del proveedor y se usa la foto del proveedo
 El bot abre WhatsApp Web **12 minutos antes** de la hora sorteada (tarda ~5 min en cargar y otro rato en asentarse) y lo deja esperando, así el primer mensaje sale a la hora. Lee el catálogo recién a la hora de enviar. Si no logra abrirlo de antemano, espera la hora y lo abre entonces.
 
 Orden de lo que manda por día: saludo («Buen día gente / Les dejo el stock de hoy 👇👇👇») → fotos BR → mensaje de precios BR → separador G5 → fotos G5 (con "⭐ CALIDAD G5" y
-"Talles europeos") → mensaje de precios G5. → separador de indumentaria → prendas de indumentaria → precios de indumentaria. → **mensaje final de la tienda** (oferta: "si quieren tener una tienda como la nuestra... $25.000 por mes... escribanme al 11 5377-3771"; el texto está en `MENSAJE_PROMO_TIENDA` de `bot_whatsapp.py`). Desde el 29/11/2026 también manda los domingos. Si falta `productos-g5.json`, manda solo BR y, si falla la lectura de indumentaria, sigue sin ella.
+"Talles europeos") → mensaje de precios G5. → separador de indumentaria → prendas de indumentaria → precios de indumentaria. → **mensaje final de la tienda** (oferta: "si quieren tener una tienda como la nuestra... $25.000 por mes... escribanme al 11 5377-3771"; el texto está en `MENSAJE_PROMO_TIENDA` de `bot_whatsapp.py`). Domingos no manda. Si falta `productos-g5.json`, manda solo BR y, si falla la lectura de indumentaria, sigue sin ella.
 
 La **indumentaria** no pasa por el piloto ni por `catalogo/`: el bot la lee directo de la API pública de la tienda de Beto (`https://app-beto-seven.vercel.app/api/catalogo`, `categoria: Indumentaria`; las fotos son URLs públicas de Supabase). El texto de precios de indumentaria es fijo en `bot_whatsapp.py` (`MENSAJE_PRECIOS_INDUMENTARIA`). Si algún día la indumentaria se agrega al catalogo del piloto, avisalo en una guía para pasar el bot a leerla de ahí.
 
