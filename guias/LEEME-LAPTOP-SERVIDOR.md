@@ -13,7 +13,7 @@ Inicio de Windows):
 
 | Programa | Qué hace | Dónde |
 |---|---|---|
-| **Piloto** `sincronizador/piloto.py --publicar` | **Desde el 19/11/2026:** vuelta cada 4-6 min de día y 1 por hora de noche (00:00-05:15); corre `sync_catalog.py` y sube **solo a Cloudflare** (ya no usa git ni GitHub). Ver "Cambio del 19/11/2026". | `Desktop/mitiendazapas.github.io` |
+| **Piloto** `sincronizador/piloto.py --publicar` | **Desde el 19/11/2026:** vuelta cada 4-6 min de día; corre `sync_catalog.py` y sube **solo a Cloudflare** (ya no usa git ni GitHub). Ver "Cambio del 19/11/2026". **Desde el 30/12/2026 (T-006):** de 00:00 a 08:00 no le pide nada a los proveedores; una vez por hora (y a las 05:15) publica el stock de casa sobre lo último que les leyó (`sincronizador/estado/proveedor_cache.json`) y el log dice `Sin consultar a los proveedores`. Para deshacer: detener el piloto, copiar de vuelta los archivos de `sincronizador/estado/respaldo_T006` (`test_sincronizador.py` va en `pruebas/`) y abrirlo. | `Desktop/mitiendazapas.github.io` |
 | **Bot de WhatsApp** `automatizacion/bot_whatsapp.py` | Todos los días menos domingos (desde el 13/12/2026; `DIAS_SIN_ENVIO = (6,)` en el bot), a una hora al azar entre 05:45 y 06:10, manda el stock al grupo real. Para usar ese WhatsApp a mano: acceso directo «WhatsApp del bot» del escritorio (`automatizacion/abrir_whatsapp_manual.py`, no envía nada); cerrarlo antes de las 05:50 porque comparte el perfil del bot. | `Desktop/tienda-zapatillas/automatizacion` |
 
 Carpetas en el Escritorio de la laptop:
@@ -32,7 +32,7 @@ El canal con la PC principal es el repo privado `MiTiendaZapas/sesiones-claude` 
 - **Bot:** `FUENTES_CATALOGO` quedó solo con Cloudflare (commit `3bf1e2b` de `tienda-zapatillas`).
 - **Orden que se siguió:** primero el bot (código + `--dry-run`), después detener el piloto, aplicar el parche, correr 2 veces `sync_catalog.py --no-images` (la 2.ª: "Sin cambios de stock" y "Catálogo al día"),
   `python -m unittest discover pruebas` (37 OK), reiniciar el bot y por último el piloto (ambos lanzados con el Explorador de Windows, no directo desde la app de Claude: si no, se mueren cuando la app se reinicia).
-- **Cómo se ve que anda:** `sincronizador/informes/piloto.log` dice `✅ Catálogo actualizado y subido a Cloudflare.` y `Próxima actualización en N minutos` (de noche `(modo noche)`), sin mensajes de git;
+- **Cómo se ve que anda:** `sincronizador/informes/piloto.log` dice `✅ Catálogo actualizado y subido a Cloudflare.` y `Próxima actualización en N minutos` (de noche `(de noche, sin consultar al proveedor)`), sin mensajes de git;
   `https://catalogo.mitiendastock.com/estado.json` tiene la hora de la última vuelta. Un "Catálogo escrito" en todas las vueltas aunque no cambie nada sería señal de que algún dato cambia solo.
 - Aviso: el banner del piloto al arrancar todavía dice "(publica en GitHub)"; es solo el texto, no hace nada con git.
 - **Verificado el 21/11/2026 (T-004):** de noche hace una vuelta por hora, a las ~05:15 reescribe el catálogo ("de hoy") y de ahí vuelve a 4-6 min; el bot del 20/11 mandó 251 con 0 fallidos.
